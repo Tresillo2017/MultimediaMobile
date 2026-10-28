@@ -1,0 +1,20 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- Base application theme. -->
+    <style name="Base.Theme.MiNuevaCalculadora" parent="Theme.Material3.DayNight.NoActionBar">
+        <!-- Customize your dark theme here. -->
+        <!-- <item name="colorPrimary">@color/my_dark_primary</item> -->
+    </style>
+    <style name="numberBotton">
+        <item name="backgroundTint">@color/white</item>
+        <item name="android:textColor">@color/black</item>
+        <item name="android:textSize">32sp</item>
+    </style>
+    <style name="signBotton">
+        <item name="backgroundTint">@color/white</item>
+        <item name="android:textColor">@color/cerulean</item>
+        <item name="android:textSize">32sp</item>
+    </style>
+    <style name="numberText">
+        <item name="android:textSize">32sp</item>
+    </style>
+</resources>
