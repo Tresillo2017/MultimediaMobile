@@ -1,0 +1,16 @@
+# Nextcloud link to unit PDFs
+docs
+
+# Android / Gradle
+.gradle/
+build/
+local.properties
+.idea/
+*.iml
+.cxx/
+*.apk
+*.aab
+
+# Tooling
+.remember/
+.serena/
