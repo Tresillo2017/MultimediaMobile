@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="fondo">#121A19</color>
+    <color name="linea_tablero">#70A9A1</color>
+    <color name="texto_titulo">#E3F0EE</color>
+    <color name="color_x">#5DADEC</color>
+    <color name="color_o">#FFC94D</color>
+    <color name="boton_fondo">#1F6FB5</color>
+    <color name="boton_texto">#FFE08A</color>
+</resources>

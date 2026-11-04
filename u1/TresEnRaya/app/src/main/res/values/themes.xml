@@ -1,0 +1,26 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <style name="Base.Theme.TresEnRaya" parent="Theme.Material3.DayNight.NoActionBar" />
+
+    <style name="Theme.TresEnRaya" parent="Base.Theme.TresEnRaya" />
+
+    <style name="titulo">
+        <item name="android:gravity">center</item>
+        <item name="android:textSize">32sp</item>
+        <item name="android:textColor">@color/texto_titulo</item>
+    </style>
+    <style name="casilla">
+        <item name="android:gravity">center</item>
+        <item name="android:textSize">40sp</item>
+        <item name="android:clickable">true</item>
+        <item name="android:focusable">true</item>
+    </style>
+    <style name="linea">
+        <item name="android:background">@color/linea_tablero</item>
+    </style>
+    <style name="botonReset">
+        <item name="backgroundTint">@color/boton_fondo</item>
+        <item name="android:textColor">@color/boton_texto</item>
+        <item name="android:textSize">20sp</item>
+        <item name="cornerRadius">0dp</item>
+    </style>
+</resources>

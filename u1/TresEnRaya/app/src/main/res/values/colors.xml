@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="verde_oscuro">#264E49</color>
+    <color name="azul">#00467F</color>
+    <color name="amarillo">#F5B400</color>
+    <color name="blanco">#FFFFFFFF</color>
+
+    <!-- Colores que cambian en modo oscuro (ver values-night/colors.xml) -->
+    <color name="fondo">@color/blanco</color>
+    <color name="linea_tablero">@color/verde_oscuro</color>
+    <color name="texto_titulo">@color/verde_oscuro</color>
+    <color name="color_x">@color/azul</color>
+    <color name="color_o">@color/amarillo</color>
+    <color name="boton_fondo">@color/azul</color>
+    <color name="boton_texto">@color/amarillo</color>
+</resources>

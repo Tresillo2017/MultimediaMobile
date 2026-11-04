@@ -1,0 +1,10 @@
+<resources>
+    <string name="app_name">TresEnRaya</string>
+    <string name="turno_x">Turno de X</string>
+    <string name="turno_o">Turno de O</string>
+    <string name="ganador_x">GANADOR: X</string>
+    <string name="ganador_o">GANADOR: O</string>
+    <string name="empate">EMPATE</string>
+    <string name="reset">Reset</string>
+    <string name="casilla">Casilla del tablero</string>
+</resources>
