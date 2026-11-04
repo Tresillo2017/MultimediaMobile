@@ -1,0 +1,209 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/fondo"
+    tools:context=".MainActivity">
+
+    <androidx.constraintlayout.widget.Guideline
+        android:id="@+id/GLH1"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        app:layout_constraintGuide_percent="0.3333" />
+    <androidx.constraintlayout.widget.Guideline
+        android:id="@+id/GLH2"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        app:layout_constraintGuide_percent="0.6667" />
+    <androidx.constraintlayout.widget.Guideline
+        android:id="@+id/GLHM"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        app:layout_constraintGuide_percent="0.5" />
+    <androidx.constraintlayout.widget.Guideline
+        android:id="@+id/GLV0"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        app:layout_constraintGuide_percent="0.4" />
+    <androidx.constraintlayout.widget.Guideline
+        android:id="@+id/GLV1"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        app:layout_constraintGuide_percent="0.6" />
+    <androidx.constraintlayout.widget.Guideline
+        android:id="@+id/GLV2"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        app:layout_constraintGuide_percent="0.8" />
+    <TextView
+        android:id="@+id/titulo"
+        style="@style/titulo"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:text="@string/turno_x"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toStartOf="@id/GLV0"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintBottom_toTopOf="@id/GLHM" />
+    <androidx.appcompat.widget.AppCompatButton
+        android:id="@+id/btReset"
+        style="@style/botonReset"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:layout_marginStart="24dp"
+        android:layout_marginEnd="24dp"
+        android:layout_marginTop="16dp"
+        android:layout_marginBottom="16dp"
+        android:text="@string/reset"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toStartOf="@id/GLV0"
+        app:layout_constraintTop_toBottomOf="@id/GLHM"
+        app:layout_constraintBottom_toBottomOf="parent" />
+    <View
+        style="@style/linea"
+        android:layout_width="3dp"
+        android:layout_height="0dp"
+        app:layout_constraintStart_toStartOf="@id/GLV0"
+        app:layout_constraintEnd_toEndOf="@id/GLV0"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent" />
+    <View
+        style="@style/linea"
+        android:layout_width="3dp"
+        android:layout_height="0dp"
+        android:layout_marginTop="8dp"
+        android:layout_marginBottom="8dp"
+        app:layout_constraintStart_toStartOf="@id/GLV1"
+        app:layout_constraintEnd_toEndOf="@id/GLV1"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent" />
+    <View
+        style="@style/linea"
+        android:layout_width="3dp"
+        android:layout_height="0dp"
+        android:layout_marginTop="8dp"
+        android:layout_marginBottom="8dp"
+        app:layout_constraintStart_toStartOf="@id/GLV2"
+        app:layout_constraintEnd_toEndOf="@id/GLV2"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent" />
+    <View
+        style="@style/linea"
+        android:layout_width="0dp"
+        android:layout_height="3dp"
+        android:layout_marginStart="8dp"
+        android:layout_marginEnd="8dp"
+        app:layout_constraintStart_toStartOf="@id/GLV0"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="@id/GLH1"
+        app:layout_constraintBottom_toBottomOf="@id/GLH1" />
+    <View
+        style="@style/linea"
+        android:layout_width="0dp"
+        android:layout_height="3dp"
+        android:layout_marginStart="8dp"
+        android:layout_marginEnd="8dp"
+        app:layout_constraintStart_toStartOf="@id/GLV0"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="@id/GLH2"
+        app:layout_constraintBottom_toBottomOf="@id/GLH2" />
+    <TextView
+        android:id="@+id/bt0"
+        style="@style/casilla"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:contentDescription="@string/casilla"
+        app:layout_constraintStart_toEndOf="@id/GLV0"
+        app:layout_constraintEnd_toStartOf="@id/GLV1"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintBottom_toTopOf="@id/GLH1" />
+    <TextView
+        android:id="@+id/bt1"
+        style="@style/casilla"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:contentDescription="@string/casilla"
+        app:layout_constraintStart_toEndOf="@id/GLV1"
+        app:layout_constraintEnd_toStartOf="@id/GLV2"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintBottom_toTopOf="@id/GLH1" />
+    <TextView
+        android:id="@+id/bt2"
+        style="@style/casilla"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:contentDescription="@string/casilla"
+        app:layout_constraintStart_toEndOf="@id/GLV2"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintBottom_toTopOf="@id/GLH1" />
+    <TextView
+        android:id="@+id/bt3"
+        style="@style/casilla"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:contentDescription="@string/casilla"
+        app:layout_constraintStart_toEndOf="@id/GLV0"
+        app:layout_constraintEnd_toStartOf="@id/GLV1"
+        app:layout_constraintTop_toBottomOf="@id/GLH1"
+        app:layout_constraintBottom_toTopOf="@id/GLH2" />
+    <TextView
+        android:id="@+id/bt4"
+        style="@style/casilla"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:contentDescription="@string/casilla"
+        app:layout_constraintStart_toEndOf="@id/GLV1"
+        app:layout_constraintEnd_toStartOf="@id/GLV2"
+        app:layout_constraintTop_toBottomOf="@id/GLH1"
+        app:layout_constraintBottom_toTopOf="@id/GLH2" />
+    <TextView
+        android:id="@+id/bt5"
+        style="@style/casilla"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:contentDescription="@string/casilla"
+        app:layout_constraintStart_toEndOf="@id/GLV2"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/GLH1"
+        app:layout_constraintBottom_toTopOf="@id/GLH2" />
+    <TextView
+        android:id="@+id/bt6"
+        style="@style/casilla"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:contentDescription="@string/casilla"
+        app:layout_constraintStart_toEndOf="@id/GLV0"
+        app:layout_constraintEnd_toStartOf="@id/GLV1"
+        app:layout_constraintTop_toBottomOf="@id/GLH2"
+        app:layout_constraintBottom_toBottomOf="parent" />
+    <TextView
+        android:id="@+id/bt7"
+        style="@style/casilla"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:contentDescription="@string/casilla"
+        app:layout_constraintStart_toEndOf="@id/GLV1"
+        app:layout_constraintEnd_toStartOf="@id/GLV2"
+        app:layout_constraintTop_toBottomOf="@id/GLH2"
+        app:layout_constraintBottom_toBottomOf="parent" />
+    <TextView
+        android:id="@+id/bt8"
+        style="@style/casilla"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:contentDescription="@string/casilla"
+        app:layout_constraintStart_toEndOf="@id/GLV2"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/GLH2"
+        app:layout_constraintBottom_toBottomOf="parent" />
+</androidx.constraintlayout.widget.ConstraintLayout>
