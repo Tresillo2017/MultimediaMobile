@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Palabras de 5 letras del diccionario de la RAE (sin tilde). -->
+    <string-array name="palabras">
+        <item>barco</item>
+        <item>bruja</item>
+        <item>burro</item>
+        <item>cabra</item>
+        <item>campo</item>
+        <item>carta</item>
+        <item>cerdo</item>
+        <item>cielo</item>
+        <item>cinco</item>
+        <item>clase</item>
+        <item>coche</item>
+        <item>comer</item>
+        <item>corto</item>
+        <item>dulce</item>
+        <item>fresa</item>
+        <item>fuego</item>
+        <item>gafas</item>
+        <item>globo</item>
+        <item>gorra</item>
+        <item>grupo</item>
+        <item>huevo</item>
+        <item>jugar</item>
+        <item>leche</item>
+        <item>libro</item>
+        <item>lunes</item>
+        <item>mundo</item>
+        <item>nieve</item>
+        <item>noche</item>
+        <item>nuevo</item>
+        <item>pared</item>
+        <item>perro</item>
+        <item>piano</item>
+        <item>playa</item>
+        <item>plato</item>
+        <item>pluma</item>
+        <item>queso</item>
+        <item>radio</item>
+        <item>rueda</item>
+        <item>salsa</item>
+        <item>silla</item>
+        <item>sueño</item>
+        <item>tarde</item>
+        <item>tigre</item>
+        <item>tomar</item>
+        <item>trigo</item>
+        <item>verde</item>
+        <item>vivir</item>
+        <item>zorro</item>
+    </string-array>
+</resources>
