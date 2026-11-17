@@ -1,0 +1,19 @@
+<resources>
+    <string name="app_name">Ahorcado</string>
+    <string name="hint_letra">Nueva letra</string>
+    <string name="enviar">Enviar</string>
+    <string name="reset">Reset</string>
+    <string name="errores">Errores:</string>
+    <string name="has_ganado">¡¡¡ HAS GANADO !!!</string>
+    <string name="has_perdido">¡¡¡ HAS PERDIDO !!!</string>
+    <string name="msg_vacia">Escribe una letra</string>
+    <string name="msg_invalida">Eso no es una letra</string>
+    <string name="msg_repetida">Ya has probado la letra %1$s</string>
+    <string name="desc_imagen">Dibujo del ahorcado</string>
+    <string name="desc_caja">Letra de la palabra</string>
+
+    <plurals name="intentos">
+        <item quantity="one">Te quedan %d intento</item>
+        <item quantity="other">Te quedan %d intentos</item>
+    </plurals>
+</resources>

@@ -1,0 +1,243 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/azul_fondo">
+
+    <androidx.constraintlayout.widget.Guideline
+        android:id="@+id/GLVl"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        app:layout_constraintGuide_percent="0.04" />
+    <androidx.constraintlayout.widget.Guideline
+        android:id="@+id/GLVt"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        app:layout_constraintGuide_percent="0.2" />
+    <androidx.constraintlayout.widget.Guideline
+        android:id="@+id/GLVa"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        app:layout_constraintGuide_percent="0.22" />
+    <androidx.constraintlayout.widget.Guideline
+        android:id="@+id/GLVb"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        app:layout_constraintGuide_percent="0.34" />
+    <androidx.constraintlayout.widget.Guideline
+        android:id="@+id/GLVc"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        app:layout_constraintGuide_percent="0.37" />
+    <androidx.constraintlayout.widget.Guideline
+        android:id="@+id/GLVe"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        app:layout_constraintGuide_percent="0.52" />
+    <androidx.constraintlayout.widget.Guideline
+        android:id="@+id/GLVi"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        app:layout_constraintGuide_percent="0.58" />
+    <androidx.constraintlayout.widget.Guideline
+        android:id="@+id/GLVd"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        app:layout_constraintGuide_percent="0.96" />
+    <androidx.constraintlayout.widget.Guideline
+        android:id="@+id/GLH0"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        app:layout_constraintGuide_percent="0.08" />
+    <androidx.constraintlayout.widget.Guideline
+        android:id="@+id/GLH1"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        app:layout_constraintGuide_percent="0.28" />
+    <androidx.constraintlayout.widget.Guideline
+        android:id="@+id/GLH2"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        app:layout_constraintGuide_percent="0.38" />
+    <androidx.constraintlayout.widget.Guideline
+        android:id="@+id/GLH3"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        app:layout_constraintGuide_percent="0.62" />
+    <androidx.constraintlayout.widget.Guideline
+        android:id="@+id/GLH4"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        app:layout_constraintGuide_percent="0.72" />
+    <androidx.constraintlayout.widget.Guideline
+        android:id="@+id/GLH5"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        app:layout_constraintGuide_percent="0.86" />
+    <androidx.constraintlayout.widget.Guideline
+        android:id="@+id/GLH6"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        app:layout_constraintGuide_percent="0.08" />
+    <androidx.constraintlayout.widget.Guideline
+        android:id="@+id/GLH7"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        app:layout_constraintGuide_percent="0.92" />
+    <androidx.constraintlayout.widget.Guideline
+        android:id="@+id/GLH8"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        app:layout_constraintGuide_percent="0.8" />
+    <EditText
+        android:id="@+id/etLetra"
+        style="@style/campoLetra"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:hint="@string/hint_letra"
+        android:autofillHints="no"
+        app:layout_constraintStart_toStartOf="@id/GLVl"
+        app:layout_constraintEnd_toStartOf="@id/GLVa"
+        app:layout_constraintTop_toTopOf="@id/GLH0"
+        app:layout_constraintBottom_toBottomOf="@id/GLH1" />
+    <Button
+        android:id="@+id/btEnviar"
+        style="@style/boton"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:text="@string/enviar"
+        app:layout_constraintStart_toStartOf="@id/GLVa"
+        app:layout_constraintEnd_toStartOf="@id/GLVb"
+        app:layout_constraintTop_toTopOf="@id/GLH0"
+        app:layout_constraintBottom_toBottomOf="@id/GLH1" />
+    <Button
+        android:id="@+id/btReset"
+        style="@style/boton"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:text="@string/reset"
+        app:layout_constraintStart_toStartOf="@id/GLVc"
+        app:layout_constraintEnd_toEndOf="@id/GLVe"
+        app:layout_constraintTop_toTopOf="@id/GLH0"
+        app:layout_constraintBottom_toBottomOf="@id/GLH1" />
+    <TextView
+        android:id="@+id/letra0"
+        style="@style/cajaLetra"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:layout_marginHorizontal="4dp"
+        android:contentDescription="@string/desc_caja"
+        app:layout_constraintHorizontal_weight="1"
+        app:layout_constraintStart_toStartOf="@id/GLVl"
+        app:layout_constraintEnd_toStartOf="@id/letra1"
+        app:layout_constraintTop_toTopOf="@id/GLH2"
+        app:layout_constraintBottom_toBottomOf="@id/GLH3" />
+    <TextView
+        android:id="@+id/letra1"
+        style="@style/cajaLetra"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:layout_marginHorizontal="4dp"
+        android:contentDescription="@string/desc_caja"
+        app:layout_constraintHorizontal_weight="1"
+        app:layout_constraintStart_toEndOf="@id/letra0"
+        app:layout_constraintEnd_toStartOf="@id/letra2"
+        app:layout_constraintTop_toTopOf="@id/GLH2"
+        app:layout_constraintBottom_toBottomOf="@id/GLH3" />
+    <TextView
+        android:id="@+id/letra2"
+        style="@style/cajaLetra"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:layout_marginHorizontal="4dp"
+        android:contentDescription="@string/desc_caja"
+        app:layout_constraintHorizontal_weight="1"
+        app:layout_constraintStart_toEndOf="@id/letra1"
+        app:layout_constraintEnd_toStartOf="@id/letra3"
+        app:layout_constraintTop_toTopOf="@id/GLH2"
+        app:layout_constraintBottom_toBottomOf="@id/GLH3" />
+    <TextView
+        android:id="@+id/letra3"
+        style="@style/cajaLetra"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:layout_marginHorizontal="4dp"
+        android:contentDescription="@string/desc_caja"
+        app:layout_constraintHorizontal_weight="1"
+        app:layout_constraintStart_toEndOf="@id/letra2"
+        app:layout_constraintEnd_toStartOf="@id/letra4"
+        app:layout_constraintTop_toTopOf="@id/GLH2"
+        app:layout_constraintBottom_toBottomOf="@id/GLH3" />
+    <TextView
+        android:id="@+id/letra4"
+        style="@style/cajaLetra"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:layout_marginHorizontal="4dp"
+        android:contentDescription="@string/desc_caja"
+        app:layout_constraintHorizontal_weight="1"
+        app:layout_constraintStart_toEndOf="@id/letra3"
+        app:layout_constraintEnd_toEndOf="@id/GLVe"
+        app:layout_constraintTop_toTopOf="@id/GLH2"
+        app:layout_constraintBottom_toBottomOf="@id/GLH3" />
+    <TextView
+        android:id="@+id/tvErroresTitulo"
+        style="@style/textoDorado"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:text="@string/errores"
+        app:layout_constraintStart_toStartOf="@id/GLVl"
+        app:layout_constraintEnd_toStartOf="@id/GLVt"
+        app:layout_constraintTop_toTopOf="@id/GLH4"
+        app:layout_constraintBottom_toBottomOf="@id/GLH5" />
+    <TextView
+        android:id="@+id/tvErrores"
+        style="@style/textoDorado"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:letterSpacing="0.2"
+        app:layout_constraintStart_toStartOf="@id/GLVt"
+        app:layout_constraintEnd_toEndOf="@id/GLVe"
+        app:layout_constraintTop_toTopOf="@id/GLH4"
+        app:layout_constraintBottom_toBottomOf="@id/GLH5" />
+    <TextView
+        android:id="@+id/tvIntentos"
+        style="@style/textoDorado"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        app:layout_constraintStart_toStartOf="@id/GLVi"
+        app:layout_constraintEnd_toEndOf="@id/GLVd"
+        app:layout_constraintTop_toBottomOf="@id/imgAhorcado"
+        app:layout_constraintBottom_toBottomOf="@id/GLH7" />
+    <ImageView
+        android:id="@+id/imgAhorcado"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:contentDescription="@string/desc_imagen"
+        android:scaleType="fitCenter"
+        app:layout_constraintDimensionRatio="10:7"
+        app:layout_constraintStart_toStartOf="@id/GLVi"
+        app:layout_constraintEnd_toEndOf="@id/GLVd"
+        app:layout_constraintTop_toTopOf="@id/GLH6"
+        app:layout_constraintVertical_bias="0" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>

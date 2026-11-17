@@ -1,0 +1,165 @@
+---
+title: "Ahorcado"
+subtitle: "Aplicación Android en Kotlin con layouts XML"
+author: "Programación multimedia y dispositivos móviles — Práctica 2"
+date: "Memoria de desarrollo"
+output:
+  pdf_document:
+    latex_engine: xelatex
+    toc: true
+    number_sections: true
+geometry: margin=2.2cm
+fontsize: 11pt
+lang: es
+toc-title: "Índice"
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = FALSE)
+```
+
+# Qué hay que hacer
+
+La práctica consiste en hacer el juego del ahorcado. La app elige una palabra de cinco letras de una lista, y el jugador va escribiendo letras en un campo y pulsando *Enviar*. Si la letra está en la palabra se rellenan sus casillas, y si no, se pierde un intento (hay 6), la letra se apunta en el campo de errores y cambia el dibujo del ahorcado. Si se adivina la palabra o se acaban los intentos sale un mensaje, y con *Reset* se empieza otra partida. También se propone, como parte opcional, conectar la app con Firebase para las palabras.
+
+Como en la práctica del tres en raya, he intentado usar solo lo que vimos en clase: Kotlin, layouts XML con ConstraintLayout y Guidelines, ViewBinding, estilos y colores en sus ficheros, un `OnClickListener` con un solo `onClick` y `onSaveInstanceState` para no perder la partida al girar el móvil. Igual que la otra vez, he separado la lógica del juego de la pantalla para poder probarla con tests.
+
+# Creación del proyecto
+
+Lo creé en Android Studio con *New Project → Empty Views Activity*, con el nombre Ahorcado, el paquete `com.example.ahorcado`, Kotlin y minSdk 24. En `app/build.gradle.kts` activé ViewBinding con `buildFeatures { viewBinding = true }` y dejé las dependencias que trae la plantilla.
+
+Los ficheros que he escrito o cambiado son estos:
+
+```
+app/src/main/
+  java/com/example/ahorcado/
+    MainActivity.kt        <- la pantalla: pinta el estado y recoge los clics
+    Ahorcado.kt            <- la lógica del juego (no usa nada de Android)
+  res/
+    layout/activity_main.xml        <- vertical
+    layout-land/activity_main.xml   <- horizontal
+    drawable/ahorcado_0..6.xml      <- un dibujo por cada número de fallos
+    drawable/ahorcado_ganado.xml    <- el dibujo de cuando se gana
+    drawable/caja_letra.xml         <- fondo blanco de las casillas
+    values/{strings,colors,themes,palabras}.xml
+app/src/test/.../AhorcadoTest.kt    <- tests de la lógica
+```
+
+# La pantalla en vertical
+
+Para colocar todo he vuelto a usar Guidelines, como en la calculadora y el tres en raya: unas horizontales para repartir la altura y otras verticales para los márgenes y para separar los botones. De arriba abajo hay cuatro partes:
+
+1. La fila de arriba, con el campo donde se escribe la letra (`etLetra`, con el texto *Nueva letra* de pista), el botón `btEnviar` y el botón `btReset`.
+2. Las cinco casillas de la palabra (`letra0` a `letra4`). Son cinco `TextView` blancos puestos en cadena de un lado al otro, con ancho `0dp` y el mismo peso, así que se reparten el espacio a partes iguales.
+3. La línea de errores: el texto *Errores:* a la izquierda (`tvErroresTitulo`) y a la derecha otro `TextView` (`tvErrores`) donde se van añadiendo las letras falladas.
+4. Abajo, el texto de los intentos (`tvIntentos`) a la izquierda y el dibujo del ahorcado (`imgAhorcado`) a la derecha. A la imagen le puse una proporción fija de 10:7 para que no se deforme.
+
+Un problema que tuve con los botones es que el texto se partía en dos líneas ("Envi" y "ar"). Pasaba porque los botones de Material llevan un relleno lateral bastante grande. Lo arreglé quitando ese relleno en el estilo del botón y ajustando un poco los anchos.
+
+# Estilos, colores y textos
+
+Todo el aspecto está en `themes.xml` con cuatro estilos: `campoLetra`, `boton`, `cajaLetra` y `textoDorado`. Los colores (el azul del fondo, el amarillo de los botones, el dorado de los textos, etc.) los puse con nombre en `colors.xml` y los uso siempre por su nombre. El tema es `Theme.Material3.Dark.NoActionBar`; elegí el oscuro para que los iconos de la barra de estado se vean claros encima del fondo azul. Como los colores del campo y de los botones los pongo yo a mano, la app se ve igual tenga el móvil el modo oscuro o no.
+
+Los textos están en `strings.xml`. Para el mensaje de los intentos usé un plural, para que ponga "Te quedan 1 intento" y no "Te quedan 1 intentos".
+
+La lista de palabras no está en el código sino en un array de `palabras.xml`. Son 48 palabras de cinco letras sin tilde, todas del diccionario de la RAE (barco, leche, gorra, lunes, silla, zorro, vivir, sueño...). Así se pueden cambiar o añadir más sin tocar Kotlin.
+
+# Las imágenes del ahorcado
+
+El enunciado pide que en una imagen se cargue el dibujo que toca según los fallos. No tenía las imágenes, así que las dibujé yo como dibujos vectoriales (`VectorDrawable`), que además se ven bien en cualquier pantalla. Hay uno por cada número de fallos y otro para cuando se gana:
+
+| Fallos | Qué se dibuja |
+|---|---|
+| 0 | Solo la horca con la soga |
+| 1 | Aparece la cabeza |
+| 2 | Aparece el cuerpo |
+| 3 | Brazo izquierdo |
+| 4 | Brazo derecho |
+| 5 | Pierna izquierda |
+| 6 | Pierna derecha y cara triste (se pierde) |
+| Victoria | Muñeco con los brazos en alto y confeti |
+
+Todos comparten el mismo fondo (suelo verde, base negra y madera marrón), así que de un fallo al siguiente solo cambia lo que se añade al muñeco. En `MainActivity` tengo una lista con los siete dibujos de fallos y escojo el que corresponde al número de errores.
+
+# La lógica del juego: `Ahorcado.kt`
+
+La lógica la puse en una clase aparte, `Ahorcado`, que no sabe nada de Android. Por eso se puede probar sin abrir el emulador. La he hecho inmutable: cuando se prueba una letra no cambia la partida, sino que devuelve una partida nueva junto con lo que ha pasado (acierto, fallo...). Me pareció más cómodo porque la pantalla siempre se dibuja a partir de un único objeto y es fácil guardarlo y recuperarlo al girar el móvil.
+
+La clase guarda la palabra, las letras acertadas y la lista de errores, y con eso calcula cuántos intentos quedan, si se está jugando, se ha ganado (todas las letras acertadas) o se ha perdido (seis errores), y qué casillas hay que enseñar. Cuando una letra se acierta se rellenan todas las casillas donde aparece: en LECHE, por ejemplo, la E rellena dos.
+
+Al probar una letra se hace esto, por orden:
+
+1. Si no es una letra, se rechaza y no pasa nada.
+2. Si la partida ya ha terminado, no se acepta.
+3. Si la letra ya se había probado, se avisa y no se pierde ningún intento (ni se repite en los errores).
+4. Si la palabra la contiene (con `contains`, como decía el enunciado) es un acierto.
+5. Si no, es un fallo y se añade a los errores.
+
+Antes de comprobar la letra la paso a mayúsculas y le quito la tilde a las vocales (é pasa a E). La Ñ la dejo como está, porque no es lo mismo que la N. Lo tuve en cuenta porque en la lista hay "sueño" y porque en las capturas del enunciado sale una Ñ entre los errores.
+
+La palabra se elige con una función que saca un número al azar entre 0 y el tamaño de la lista (`(0 until tamaño).random()`, que es lo que sugería el enunciado). Esa función recibe cómo elegir el número, y así en los tests puedo fijarlo en lugar de depender del azar.
+
+# La pantalla: `MainActivity.kt`
+
+En `MainActivity` se infla el layout con ViewBinding y se mantiene el ajuste de márgenes del sistema, como en las prácticas anteriores. Las cinco casillas las meto en una lista para poder rellenarlas con un recorrido. `setMyListener()` pone a la propia actividad como listener de *Enviar* y *Reset* (y también del botón *Hecho* del teclado), y `onClick` decide qué hacer según el botón.
+
+Al enviar una letra se lee el campo. Si está vacío se avisa con un `Toast`. Si no, se llama a `probar`, y si la letra era repetida o no era válida se avisa también con un `Toast`. Después se vacía el campo (vuelve a salir *Nueva letra*) y se esconde el teclado. Esto último lo añadí porque si no el teclado se quedaba abierto y tapaba medio dibujo.
+
+El método `pintar()` es el que pone todo en pantalla: las letras en las casillas (si se ha perdido enseña la palabra entera), los errores separados por espacios, el texto de los intentos o el mensaje final y el dibujo que toca. También desactiva el campo y el botón *Enviar* cuando la partida ha terminado, para que no se puedan seguir mandando letras hasta pulsar *Reset*.
+
+# Modo horizontal y giro de pantalla
+
+El enunciado no pide el modo horizontal, pero al girar el móvil con el diseño vertical quedaba todo muy apretado, así que hice un `layout-land`. Android lo coge solo cuando el móvil está en horizontal. En él, a la izquierda están la fila de arriba, las casillas y los errores, y a la derecha el dibujo con los intentos debajo. Los identificadores son los mismos que en el vertical, así que el código Kotlin no cambia.
+
+Aquí también tuve un fallo: la primera vez que lo probé no se veía el texto de los intentos. Resulta que lo había alineado con la imagen y se quedaba tapado por ella. Lo arreglé poniéndolo justo debajo.
+
+Cuando se gira el móvil, Android vuelve a crear la actividad, y sin hacer nada se perdería la partida (y saldría otra palabra al azar). Para evitarlo, `onSaveInstanceState` guarda la palabra, los aciertos y los errores, y `onCreate` reconstruye la partida con eso. En las capturas se ve que, al girar a mitad de partida, se mantienen la letra acertada, los errores y los intentos.
+
+# Pruebas
+
+Escribí los tests antes que la lógica. Son 17 tests de JUnit en `AhorcadoTest.kt` y comprueban cosas como:
+
+- que una partida nueva empieza con 6 intentos y las casillas vacías;
+- que un acierto rellena todas las apariciones de la letra y un fallo resta un intento y se apunta en los errores;
+- que repetir una letra no cuesta intentos ni se duplica;
+- que se gana al descubrir todas las letras y se pierde al llegar a seis errores, y que entonces se puede enseñar la palabra;
+- que cuando la partida ha terminado no se aceptan más letras;
+- que las minúsculas y las vocales con tilde se tratan bien, y que la Ñ no se confunde con la N;
+- que los números, espacios y símbolos se rechazan sin cambiar nada;
+- que la palabra se elige con el índice que se le pasa y siempre sale de la lista;
+- que una palabra que no tiene cinco letras no es válida;
+- que una partida guardada se recupera igual que estaba.
+
+Los tests se ejecutan con `./gradlew testDebugUnitTest` y pasan todos. La app compila con `./gradlew assembleDebug`.
+
+# Capturas de la aplicación
+
+Las capturas son del emulador de Android Studio (*Medium Phone*, Android 17). Como la palabra se elige al azar, para cada captura tuve que ir jugando e ir deduciendo cuál era la palabra a partir de las letras que salían.
+
+En la primera fila: a la izquierda, la pantalla inicial (casillas vacías, 6 intentos y la horca con la soga). En el centro, tras fallar tres letras (E, A y O), con 3 intentos y el muñeco con cabeza, cuerpo y un brazo. A la derecha, la letra I es un acierto y rellena las dos casillas donde aparece a la vez (la palabra era *vivir*), sin quitar ningún intento.
+
+```{r, out.width="30%", fig.show="hold", fig.align="center"}
+knitr::include_graphics(c("capturas/1_inicial.png", "capturas/2_fallos.png", "capturas/3_acierto.png"))
+```
+
+En la segunda fila, a la izquierda, la palabra *lunes* adivinada con dos fallos: sale *¡¡¡ HAS GANADO !!!* y la imagen de la victoria. A la derecha, una partida perdida con seis fallos (Z, X, Q, K, W y J): sale *¡¡¡ HAS PERDIDO !!!*, el muñeco completo con la cara triste y se enseña la palabra (*salsa*). En los dos casos el campo y el botón *Enviar* quedan desactivados hasta que se pulsa *Reset*.
+
+```{r, out.width="30%", fig.show="hold", fig.align="center"}
+knitr::include_graphics(c("capturas/4_ganado.png", "capturas/5_perdido.png"))
+```
+
+Por último, una partida a medias girada a horizontal. Cambia el diseño pero la partida sigue igual: se mantienen la E acertada, los errores A y O y los 4 intentos que quedan.
+
+```{r, out.width="80%", fig.align="center"}
+knitr::include_graphics("capturas/6_landscape.png")
+```
+
+# Apartado opcional: Firebase
+
+El enunciado propone, como parte opcional, conectar la app a Firebase para gestionar las palabras. Esta parte no la he hecho. Para hacerla haría falta crear un proyecto propio en Firebase, descargar su fichero `google-services.json`, añadir el plugin de Google Services y la dependencia de la base de datos, y dar permiso de Internet a la app.
+
+Aun así, la app está pensada para que añadirlo después sea fácil: la función que elige la palabra recibe la lista como parámetro, así que solo habría que rellenar esa lista desde Firebase en vez de leerla del array de `palabras.xml`.
+
+# Conclusiones
+
+La app hace lo que pide el enunciado: elige una palabra de cinco letras al azar, se prueban letras con un campo y un botón, se rellenan las casillas con los aciertos, hay seis intentos, un campo de errores, el dibujo cambia con cada fallo, salen los mensajes al ganar y al perder y *Reset* empieza otra partida. Lo que más me ha servido de esta práctica ha sido separar la lógica de la pantalla, porque así pude probarla con tests sin emulador, y usar Guidelines y cadenas de ConstraintLayout, que me dejaron reutilizar el mismo código con el diseño vertical y el horizontal. Lo único que queda sin hacer es la parte opcional de Firebase.
