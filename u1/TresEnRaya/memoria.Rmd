@@ -17,16 +17,10 @@ header-includes:
   - \usepackage{fvextra}
   - \DefineVerbatimEnvironment{Highlighting}{Verbatim}{breaklines,commandchars=\\\{\},fontsize=\scriptsize}
   - \usepackage{xcolor}
-  - \newcommand{\recuadro}[1]{\par\medskip\noindent\fcolorbox{gray}{white}{\parbox[c][2.4cm][c]{\dimexpr\linewidth-2\fboxsep-2\fboxrule}{\centering\textit{\color{gray}#1}}}\par}
 ---
 
 ```{r setup, include=FALSE}
 knitr::opts_chunk$set(echo = FALSE)
-# Muestra un fichero del proyecto tal cual está, para que la memoria nunca se desincronice del código.
-mostrar <- function(ruta, lenguaje) {
-  cat("```", lenguaje, "\n", paste(readLines(ruta, warn = FALSE), collapse = "\n"), "\n```\n", sep = "")
-}
-base <- "app/src"
 ```
 
 # Enunciado y objetivos
@@ -68,52 +62,13 @@ app/src/test/.../PartidaTest.kt     <- tests unitarios de la lógica
 
 Siguiendo las capturas, la pantalla se reparte en **5 filas iguales**: título, tres filas de casillas y la fila del botón. Para ello uso **Guidelines horizontales** al 20 %, 40 %, 60 % y 80 % de la altura y dos **Guidelines verticales** al 33 % y 67 % para separar las columnas, igual que hacía la calculadora con sus botones.
 
-```xml
-<androidx.constraintlayout.widget.Guideline
-    android:id="@+id/GLH0"
-    android:layout_width="wrap_content"
-    android:layout_height="wrap_content"
-    android:orientation="horizontal"
-    app:layout_constraintGuide_percent="0.2" />
-```
-
 Las **líneas del tablero** son `View` de 3 dp con el estilo `linea`, centradas sobre cada Guideline. Las horizontales ocupan todo el ancho; las verticales empiezan y terminan 8 dp dentro de la primera y la última línea horizontal, como en las capturas.
 
-```xml
-<View
-    style="@style/linea"
-    android:layout_width="3dp"
-    android:layout_height="0dp"
-    android:layout_marginTop="8dp"
-    android:layout_marginBottom="8dp"
-    app:layout_constraintStart_toStartOf="@id/GLV1"
-    app:layout_constraintEnd_toEndOf="@id/GLV1"
-    app:layout_constraintTop_toTopOf="@id/GLH0"
-    app:layout_constraintBottom_toBottomOf="@id/GLH3" />
-```
-
 Cada una de las **9 casillas** es un `TextView` (`bt0` … `bt8`, de izquierda a derecha y de arriba abajo) con tamaño 0dp, anclado a las Guidelines que lo rodean. El **título** es otro `TextView` (`titulo`) en la fila superior y el botón **Reset** (`btReset`) ocupa la columna central de la fila inferior.
-
-```xml
-<TextView
-    android:id="@+id/bt0"
-    style="@style/casilla"
-    android:layout_width="0dp"
-    android:layout_height="0dp"
-    android:contentDescription="@string/casilla"
-    app:layout_constraintStart_toStartOf="parent"
-    app:layout_constraintEnd_toStartOf="@id/GLV1"
-    app:layout_constraintTop_toBottomOf="@id/GLH0"
-    app:layout_constraintBottom_toTopOf="@id/GLH1" />
-```
 
 # Estilos, colores y textos
 
 Como en la calculadora, el aspecto se define en `themes.xml` con estilos reutilizables: `titulo` (texto grande y centrado), `casilla` (texto de 40 sp, centrado), `linea` (fondo del color de las líneas) y `botonReset` (fondo azul, texto amarillo, esquinas rectas). Los colores no se escriben en los estilos sino que se referencian por nombre; los textos están en `strings.xml` (`turno_x`, `turno_o`, `ganador_x`, `ganador_o`, `empate`, `reset`).
-
-```{r, results='asis'}
-mostrar(file.path(base, "main/res/values/themes.xml"), "xml")
-```
 
 # Modo oscuro
 
@@ -161,10 +116,6 @@ He separado la lógica en una clase `Partida` sin ninguna referencia a Android. 
 - **`hayEmpate`**: tablero lleno sin ganador. El enunciado no lo pide; lo añadí para que la partida no quede sin mensaje.
 - **`reiniciar()`**: tablero vacío y turno de X.
 
-```{r, results='asis'}
-mostrar(file.path(base, "main/java/com/example/tresenraya/Partida.kt"), "kotlin")
-```
-
 # La pantalla: `MainActivity.kt`
 
 - Se infla el layout con **ViewBinding** (`ActivityMainBinding`), como en la calculadora, y se mantiene el ajuste de los márgenes del sistema (`enableEdgeToEdge`).
@@ -174,31 +125,25 @@ mostrar(file.path(base, "main/java/com/example/tresenraya/Partida.kt"), "kotlin"
 - **`pintar()`** vuelca el estado en pantalla: pone la letra en cada casilla (azul para X, amarillo para O) y elige el título (Turno de X/O, GANADOR: X/O o EMPATE).
 - **`onSaveInstanceState` / `onRestoreInstanceState`** guardan el tablero y el turno, de modo que al girar el móvil (y cambiar de layout) la partida no se pierde.
 
-```{r, results='asis'}
-mostrar(file.path(base, "main/java/com/example/tresenraya/MainActivity.kt"), "kotlin")
-```
-
 # Pruebas
 
 Como la lógica está aislada en `Partida`, se puede probar con tests unitarios de JUnit sin emulador (`PartidaTest.kt`). Se comprueba que los turnos alternan empezando por X, que no se puede marcar una casilla ocupada, que se detecta el ganador y se bloquea el tablero, que se detecta el empate y que el reset deja la partida como al principio. Se ejecutan con `./gradlew testDebugUnitTest` y la aplicación compila con `./gradlew assembleDebug`.
 
-```{r, results='asis'}
-mostrar(file.path(base, "test/java/com/example/tresenraya/PartidaTest.kt"), "kotlin")
-```
-
 # Capturas de la aplicación
 
-**Completar antes de entregar:** las capturas se hacen en el emulador o en el móvil y se pegan en estos recuadros.
+Capturas hechas en el emulador de Android Studio (*Medium Phone*, Android 17), que se pueden reproducir con `./gradlew assembleDebug` e instalando el APK.
 
-\recuadro{Captura 1: pantalla inicial (Turno de X), modo claro, vertical}
+**Pantalla inicial, partida en curso y victoria** (modo claro, vertical). A la izquierda, el estado inicial con *Turno de X*; en el centro, tras marcar la X el título pasa a *Turno de O*; a la derecha, la X completa la fila superior y aparece *GANADOR: X* (las casillas quedan bloqueadas hasta pulsar Reset).
 
-\recuadro{Captura 2: partida en curso (Turno de O)}
+```{r, out.width="27%", fig.show="hold", fig.align="center"}
+knitr::include_graphics(c("capturas/1_inicial.png", "capturas/2_en_curso.png", "capturas/3_ganador.png"))
+```
 
-\recuadro{Captura 3: GANADOR: X}
+**Modo oscuro y modo landscape.** A la izquierda, el modo oscuro en vertical: `values-night` cambia el fondo, las líneas del tablero y los colores de X, O y del botón sin tocar nada de Kotlin. A la derecha, el modo landscape (con el modo oscuro activo): `layout-land` coloca el título y el botón Reset a la izquierda y el tablero a la derecha, y la partida se conserva al girar el dispositivo.
 
-\recuadro{Captura 4: modo oscuro}
-
-\recuadro{Captura 5: modo landscape}
+```{r, out.width=c("21%", "52%"), fig.show="hold", fig.align="center"}
+knitr::include_graphics(c("capturas/4_oscuro.png", "capturas/5_landscape.png"))
+```
 
 # Conclusiones
 
