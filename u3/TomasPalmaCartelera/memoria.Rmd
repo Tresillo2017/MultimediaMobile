@@ -1,0 +1,147 @@
+---
+title: "TomasPalmaCartelera"
+subtitle: "Aplicación Android en Kotlin con RecyclerView"
+author: "Programación multimedia y dispositivos móviles — Aplicación 2 (MyCartelera)"
+date: "Memoria de desarrollo"
+output:
+  pdf_document:
+    latex_engine: xelatex
+    toc: true
+    number_sections: true
+geometry: margin=2.2cm
+fontsize: 11pt
+lang: es
+toc-title: "Índice"
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = FALSE)
+```
+
+# Qué hay que hacer
+
+El enunciado (`MyCartelera.pdf`) explica paso a paso cómo hacer una cartelera de cine: una pantalla con el logo y una cuadrícula de carteles de películas, y otra pantalla de detalle que se abre al pulsar una película. Hay que seguir los pasos del documento, comentar el código y llamar a la aplicación *NombreAlumnoCartelera*, así que la mía se llama **TomasPalmaCartelera**.
+
+Los puntos nuevos respecto a las prácticas anteriores son cuatro: el `RecyclerView` con su `Adapter` y su `ViewHolder`, la librería Glide para cargar imágenes desde una URL, pasar un objeto de una pantalla a otra con un `Intent` (haciéndolo `Parcelable`) y la flecha de volver en la barra superior.
+
+# Creación del proyecto
+
+Siguiendo el enunciado, el proyecto es de tipo *Empty Views Activity*, con el nombre TomasPalmaCartelera, el paquete `com.example.tomaspalmacartelera`, Kotlin y minSdk 24. Como en las otras prácticas, activé ViewBinding en `app/build.gradle.kts` con `buildFeatures { viewBinding = true }`. Además añadí:
+
+- `RecyclerView` y Glide (`com.github.bumptech.glide:glide`) como dependencias;
+- el plugin `kotlin-parcelize`, para poder pasar la película entre pantallas.
+
+Un detalle: el enunciado usa una versión antigua del plugin. En mi proyecto, que usa el Gradle Plugin de Android 9, el plugin tiene que ser de la misma versión que el Kotlin que trae (2.3.20). Con la 2.2.10 no compilaba (decía que no encontraba `Parcelize`).
+
+Los ficheros que he escrito o cambiado son estos:
+
+```
+app/src/main/
+  AndroidManifest.xml                <- permiso de Internet y pantalla de detalle
+  java/com/example/tomaspalmacartelera/
+    Movie.kt             <- los datos de una película (Parcelable)
+    MoviesAdapter.kt     <- une la lista de películas con el diseño de cada ítem
+    MainActivity.kt      <- la cartelera: lista de películas y navegación
+    DetailActivity.kt    <- la pantalla de detalle
+  res/
+    layout/activity_main.xml     <- logo + RecyclerView
+    layout/item_movie.xml        <- cartel + título de cada película
+    layout/activity_detail.xml   <- cartel grande + descripción
+    drawable/logo.xml            <- logo de la app (vector)
+    values/{strings,themes}.xml
+app/src/test/.../CarteleraTest.kt   <- pruebas y capturas
+```
+
+# Pantalla principal
+
+`activity_main.xml` es un `LinearLayout` vertical, como pedía el enunciado (el proyecto crea por defecto un `ConstraintLayout` y hay que cambiarlo). Tiene dos cosas: un `ImageView` de 150dp con el logo y, debajo, el `RecyclerView` con id `recycler`.
+
+El logo lo dibujé yo como imagen vectorial (una claqueta de cine, `logo.xml`), porque no tenía la imagen del enunciado. Un vector tiene la ventaja de que se ve bien con cualquier densidad de pantalla y no hace falta subir varios tamaños, que es lo que se explicaba en los pasos de las páginas 9 a 13.
+
+Al `RecyclerView` le puse un `GridLayoutManager` con `spanCount = 2` directamente en el XML, así que los carteles salen en dos columnas. Como dice el enunciado, este gestor intenta que todos los elementos de una fila tengan el mismo ancho y la misma altura.
+
+# El diseño de cada elemento: `item_movie.xml`
+
+Cada película se pinta con un `LinearLayout` vertical que tiene un `ImageView` (`cover`, de 250dp de alto y con `centerCrop` para que el cartel llene el hueco sin deformarse) y un `TextView` (`title`) centrado debajo con el título. Este layout se asocia al `RecyclerView` con `tools:listitem`, que solo sirve para ver una vista previa en el editor.
+
+# El dato: `Movie.kt`
+
+Una película es una `data class` con tres atributos: `title`, `cover` (la URL del cartel) y `description`. Para poder enviarla de una pantalla a otra la hice `Parcelable` con la anotación `@Parcelize`, que genera sola todo el código necesario. Las propiedades las dejé como `val` porque una película no cambia una vez creada.
+
+# El Adapter: `MoviesAdapter.kt`
+
+El `Adapter` es el que conecta la lista de películas con el `RecyclerView`. Recibe la lista y una función (`movieClicked`) que se ejecuta al pulsar una película. Tiene que sobrescribir tres métodos:
+
+- `onCreateViewHolder()`: se llama cuando el `RecyclerView` necesita un elemento nuevo. Infla `item_movie` con su binding (`ItemMovieBinding`) y crea el `ViewHolder`, todavía sin datos.
+- `onBindViewHolder()`: se llama para rellenar un elemento con los datos de una posición. Pide la película que toca, llama a `bind` y le pone el clic.
+- `getItemCount()`: devuelve cuántas películas hay.
+
+El `ViewHolder` es una clase pequeña que guarda las vistas de un elemento para no tener que buscarlas cada vez que se recicla. Su función `bind` pone el título en el `TextView` y carga el cartel con Glide: `Glide.with(contexto).load(url).into(imageView)`. Glide descarga la imagen en segundo plano, la guarda en caché y la pone cuando está lista, sin que yo tenga que programar hilos.
+
+Como el listener tiene un único método, en lugar de crear una interfaz uso directamente una función como parámetro, `(Movie) -> Unit`. Es lo que se explica en el apartado de la lambda del enunciado.
+
+# La lista de películas y el clic: `MainActivity.kt`
+
+En `MainActivity` se infla el layout con ViewBinding, se crea la lista de películas y se le asigna el `Adapter` al `RecyclerView`. Los datos los saqué de la web que indica el enunciado (lahiguera.net/cinemania/carteles.php). Elegí ocho estrenos con su cartel:
+
+```{r}
+peliculas <- data.frame(
+  Título = c("Star Wars: Starfighter", "Jumanji: Mundo abierto", "Vengadores: Doomsday",
+             "Ice Age: En ebullición", "Angry Birds 3: La película", "Vaya tropa",
+             "Narnia: El sobrino del mago", "El exorcista: Mártires"),
+  Dirección = c("Shawn Levy", "Jake Kasdan", "Anthony y Joe Russo", "John Donkin",
+                "John Rice", "Curro Velázquez", "Greta Gerwig", "Mike Flanagan")
+)
+knitr::kable(peliculas)
+```
+
+La descripción de cada una solo dice la saga o el género, la dirección y los actores principales. No pude copiar las sinopsis de la web y prefiero no inventármelas.
+
+Una cosa que me pasó: las direcciones de imagen que salen en el listado de la web terminan en `p` (por ejemplo `...-cartel-13614p.jpg`) y son miniaturas de unos 3 KB y 120 píxeles, que se ven borrosas en la pantalla. Quitando esa `p` de la dirección (`...-cartel-13614.jpg`) la web da la imagen grande, de unos 75 KB, que es la que uso.
+
+Al pulsar una película, la función lambda llama a `navigateTo(movie)`, que abre la pantalla de detalle. (El enunciado, en el paso 5, enseña antes un `Toast` con el título de la película pulsada, y después lo sustituye por esta navegación; yo he puesto directamente la versión final.)
+
+# La pantalla de detalle: `DetailActivity.kt`
+
+Es una segunda `Activity` con su layout `activity_detail.xml`: un `LinearLayout` vertical con un `ImageView` de 300dp (`backdrop`) y un `TextView` con la descripción (`summary`). Hay que declararla en el `AndroidManifest.xml`.
+
+En `MainActivity` la película se envía con un `Intent`:
+
+1. se crea el `Intent` indicando la actividad de destino (`DetailActivity::class.java`);
+2. se mete la película con `putExtra`, usando como clave una constante del `companion object` de `DetailActivity` (`EXTRA_MOVIE`), para no escribir el texto a mano en dos sitios;
+3. se arranca con `startActivity`.
+
+En `DetailActivity` se recoge del `Intent`. Desde Android 13 hay que decirle a `getParcelableExtra` qué clase se espera, y la versión antigua está marcada como obsoleta, así que se comprueba la versión del sistema (`Build.VERSION.SDK_INT >= TIRAMISU`) y se usa una u otra (en el caso antiguo he puesto `@Suppress("DEPRECATION")`). Con la película ya recogida se pone su título como título de la pantalla, se carga el cartel con Glide y se escribe la descripción. Por si acaso, todo está dentro de un `if (movie != null)`.
+
+# Flecha de volver y permiso de Internet
+
+Dos cambios en el `AndroidManifest.xml`:
+
+- `<uses-permission android:name="android.permission.INTERNET" />`. Sin este permiso Glide no puede descargar las imágenes y los carteles no salen.
+- En `DetailActivity`, `android:parentActivityName=".MainActivity"`. Con esto aparece en la barra superior la flecha de volver, y al pulsarla se vuelve a la cartelera.
+
+Además, el enunciado pide que se muestre la barra superior (*topBar*). El tema por defecto de las plantillas nuevas es `NoActionBar`, así que en `themes.xml` lo cambié por un tema con barra (`Theme.Material3.DayNight`). El nombre de la aplicación (`app_name`) está en `strings.xml` y es el que sale en la barra de la cartelera.
+
+# Pruebas y capturas
+
+Mi emulador de Android no arrancaba en este ordenador (se bloqueaba al iniciar la parte gráfica), así que no he podido hacer las capturas de la forma de siempre. En su lugar escribí un test con **Robolectric** (`CarteleraTest.kt`), que ejecuta las pantallas de verdad, con sus layouts, su `Adapter` y su `Intent`, dentro del ordenador y sin emulador. Con el modo gráfico *native* dibuja las vistas con el motor real de Android, y de ahí salen las capturas. Lo digo claramente para que no haya confusión: **las capturas no son del emulador ni de un móvil**, sino del renderizado de Robolectric (con la API 34, tamaño de móvil de 411x891 dp). Se ejecutan con `./gradlew testDebugUnitTest` y la app compila con `./gradlew assembleDebug`.
+
+Tres pruebas:
+
+- la pantalla principal tiene una lista con las 8 películas (la que crea `MainActivity`), y se dibuja;
+- al pulsar el tercer elemento se lanza un `Intent` hacia `DetailActivity`;
+- la pantalla de detalle muestra el título en la barra, el cartel y exactamente la descripción de la película que se le envía.
+
+Para que los tests no dependan de Internet, los carteles se leen de copias guardadas en `src/test/resources/posters`: a `Glide` le paso la ruta del fichero en lugar de la URL, pero todo lo demás (el `Adapter`, el `ViewHolder`, la carga con Glide) es el mismo código que usa la app. Lo único que no he podido comprobar es la descarga real por Internet, porque eso necesita el permiso en un dispositivo.
+
+# Capturas de la aplicación
+
+La primera es la pantalla principal: el título de la aplicación en la barra, el logo y los carteles en dos columnas, con el título de cada película debajo. La segunda es la pantalla de detalle de *Vengadores: Doomsday*, con la flecha de volver, el título en la barra, el cartel grande y la descripción.
+
+```{r, out.width="42%", fig.show="hold", fig.align="center"}
+knitr::include_graphics(c("capturas/1_principal.png", "capturas/2_detalle.png"))
+```
+
+# Conclusiones
+
+La aplicación hace lo que pide el enunciado: muestra el logo y una cuadrícula de carteles con un `RecyclerView`, los carga desde Internet con Glide, y al pulsar uno abre una pantalla de detalle a la que se le pasa la película con un `Intent` y con la flecha para volver atrás. Lo que más me ha servido es entender cómo se reparten el trabajo el `Adapter` (que decide qué dato va en cada hueco) y el `ViewHolder` (que guarda las vistas), y que el `RecyclerView` reutiliza los elementos que salen de la pantalla, por eso es más eficiente que una lista normal. Como cosas que me costaron: la versión del plugin Parcelize y las miniaturas que daban las direcciones de los carteles. Lo que no he podido hacer es probarla en un emulador o móvil; en su lugar la he comprobado con Robolectric.

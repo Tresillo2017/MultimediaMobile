@@ -1,0 +1,5 @@
+<resources>
+    <string name="app_name">TomasPalmaCartelera</string>
+    <string name="logo_description">Logo de la cartelera</string>
+    <string name="cartel_description">Cartel de la película</string>
+</resources>

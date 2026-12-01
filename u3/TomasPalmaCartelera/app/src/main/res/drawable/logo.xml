@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Logo de la app: una claqueta de cine dibujada como vector -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="160dp"
+    android:height="120dp"
+    android:viewportWidth="160"
+    android:viewportHeight="120">
+    <!-- Cuerpo de la claqueta -->
+    <path android:fillColor="#263238" android:pathData="M20,50h120v62a6,6 0,0 1,-6,6H26a6,6 0,0 1,-6,-6z" />
+    <path android:fillColor="#3F6FB5" android:pathData="M28,58h104v48H28z" />
+    <path android:fillColor="#9CC3F0" android:pathData="M60,70a22,18 0,1 0,44 0a22,18 0,1 0,-44 0z" />
+    <!-- Tapa superior con franjas -->
+    <path android:fillColor="#ECEFF1" android:pathData="M18,30L142,12l3,16L21,46z" />
+    <path android:fillColor="#263238" android:pathData="M34,28l14,-2l-12,18l-14,2z" />
+    <path android:fillColor="#263238" android:pathData="M66,23l14,-2l-12,18l-14,2z" />
+    <path android:fillColor="#263238" android:pathData="M98,18l14,-2l-12,18l-14,2z" />
+    <path android:fillColor="#263238" android:pathData="M130,13l12,-2l-2,12l-14,2z" />
+</vector>

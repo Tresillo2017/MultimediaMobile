@@ -1,0 +1,7 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- Con tema DarkActionBar se muestra la topBar (necesaria para la flecha de volver) -->
+    <style name="Base.Theme.TomasPalmaCartelera" parent="Theme.Material3.DayNight">
+    </style>
+
+    <style name="Theme.TomasPalmaCartelera" parent="Base.Theme.TomasPalmaCartelera" />
+</resources>
